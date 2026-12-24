@@ -1,0 +1,14 @@
+{
+  "name": "webflow-cms-filter",
+  "version": "1.0.0",
+  "description": "Search, filters, sorting and load more for Webflow Collection Lists",
+  "main": "cms-filter.js",
+  "scripts": {
+    "test": "node --test"
+  },
+  "repository": "github:WebDesignJam1/webflow-cms-filter",
+  "license": "MIT",
+  "devDependencies": {
+    "jsdom": "^24.0.0"
+  }
+}
