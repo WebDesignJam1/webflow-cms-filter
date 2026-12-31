@@ -46,6 +46,10 @@ The active button gets the `is-active` class.
 
 Several values of one field work as OR (Red or Blue). Different fields work as AND (Red or Blue, and Design).
 
+## Sorting
+
+Numbers can have a currency or a unit: `$1,200`, `1.200,50 €`, `-5 °C`. Dates work as `May 12, 2024`, `12 May 2024`, `5/12/2024` (month first) and `2024-05-12`. Month names need to be in English. Everything else sorts as text.
+
 ## Limit
 
 Webflow renders up to 100 items in one Collection List. The script filters the items that are on the page.

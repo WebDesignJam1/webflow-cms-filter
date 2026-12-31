@@ -1,6 +1,6 @@
 {
   "name": "webflow-cms-filter",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Search, filters, sorting and load more for Webflow Collection Lists",
   "main": "cms-filter.js",
   "scripts": {

@@ -10,6 +10,28 @@
   const clean = (text) => (text || '').replace(/\s+/g, ' ').trim();
   const key = (text) => clean(text).toLowerCase();
 
+  const MONTH =
+    /\b(jan(uary)?|feb(ruary)?|mar(ch)?|apr(il)?|may|june?|july?|aug(ust)?|sep(t(ember)?)?|oct(ober)?|nov(ember)?|dec(ember)?)\b/i;
+
+  /** Dates need a month name or 3 groups of digits, because Date.parse also accepts texts like "Item 5". */
+  const toDate = (value) =>
+    (MONTH.test(value) && /\d/.test(value)) || /^\d+([-/.])\d+\1\d+/.test(value) ? Date.parse(value) : NaN;
+
+  /** One number with an optional currency or unit: "$1,200", "1.200,50 €", "-5 °C". */
+  const toNumber = (value) => {
+    const match = value.match(/^(\D*)(\d+(?:[.,' ]\d+)*)\D*$/);
+    if (!match || MONTH.test(value)) return NaN;
+    const [, before, digits] = match;
+    const marks = digits.replace(/\d/g, '');
+    const last = marks.slice(-1);
+    // The last dot or comma is the decimal point, unless it repeats or is a comma before 3 digits.
+    const decimal =
+      (last === '.' || last === ',') && marks.indexOf(last) === marks.length - 1 && !/^\d+,\d{3}$/.test(digits);
+    const at = decimal ? digits.lastIndexOf(last) : digits.length;
+    const number = Number(`${digits.slice(0, at).replace(/\D/g, '')}.${digits.slice(at + 1)}`);
+    return /(^|\s)-[^\w\s]?$/.test(before) ? -number : number;
+  };
+
   class CmsFilter {
     constructor(list) {
       this.list = list;
@@ -175,10 +197,9 @@
     }
 
     compare(a, b) {
-      const number = (value) => (/\d/.test(value) ? Number(value.replace(/[^\d.-]/g, '')) : NaN);
-      const [x, y] = [number(a), number(b)];
+      const [x, y] = [toNumber(a), toNumber(b)];
       if (!Number.isNaN(x) && !Number.isNaN(y)) return x - y;
-      const [d, e] = [Date.parse(a), Date.parse(b)];
+      const [d, e] = [toDate(a), toDate(b)];
       if (!Number.isNaN(d) && !Number.isNaN(e)) return d - e;
       return a.localeCompare(b, undefined, { numeric: true });
     }
